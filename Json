@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "Wokwi Z",
+  "editor": "Wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -33.9,
+      "left": 131,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-wifi-network",
+      "id": "wifi",
+      "top": -83.6,
+      "left": 236.8,
+      "attrs": {
+        "ssid": "Wokwi-GUEST",
+        "password": ""
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "led1:A",
+      "esp:D2",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led1:C",
+      "esp:GND",
+      "black",
+      [
+        "v0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
